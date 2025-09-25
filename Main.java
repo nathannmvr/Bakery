@@ -2,18 +2,33 @@ public class Main {
     public static void main(String[] args) {
         Order order = new Order();
 
-        Cake v1 = new VanillaCake(); // $10
-        Cake v2 = new MultiLayeredCake(new VanillaCake()); // $15, "Multi-layered Vanilla cake"
-        Cake c1 = new Sprinkles(new ChocolateCake()); // $12, "Chocolate cake with sprinkles"
-        Cake c2 = new Saying(new Sprinkles(new MultiLayeredCake(new ChocolateCake())), "Happy B-Day"); // $17
-        Cake s1 = new StrawberryCake(); // $20, "Strawberry cake"
+        // ○ Bolo de chocolate
+        Cake chocolateCake = new ChocolateCake();
+        order.addCake(chocolateCake);
 
-        order.addCake(v1);
-        order.addCake(v2);
-        order.addCake(c1);
-        order.addCake(c2);
-        order.addCake(s1); // Adicionando o bolo de morango ao pedido
+        // ○ Bolo de baunilha com o dizer "PLAIN!"
+        Cake plainVanilla = new Saying(new VanillaCake(), "PLAIN!");
+        order.addCake(plainVanilla);
 
+        // ○ Bolo de baunilha com granulado com os dizeres "FANCY"
+        Cake fancyVanilla = new Saying(new Sprinkles(new VanillaCake()), "FANCY");
+        order.addCake(fancyVanilla);
+
+        // ○ Bolo de morango em várias camadas com granulado duplo e dois dizeres "One of" e "EVERYTHING"
+        Cake specialStrawberry = new Saying(
+            new Saying(
+                new Sprinkles(
+                    new Sprinkles(
+                        new MultiLayeredCake(new StrawberryCake())
+                    )
+                ),
+                "One of"
+            ),
+            "EVERYTHING"
+        );
+        order.addCake(specialStrawberry);
+
+        // Imprime o pedido
         order.printOrder();
     }
 }
